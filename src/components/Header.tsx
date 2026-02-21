@@ -1,16 +1,23 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatedCTAButton } from './CTA_header_btn';
 import logo from "@/assets/Images/logo_long.png";
 import Image from 'next/image';
 import { AnimatedMenuButton } from './Menu_Header_btn';
 import { usePathname, useRouter } from 'next/navigation';
 
-function Header({ onClick }: { onClick: () => void }) {
+function Header({ onClick = () => {} }: { onClick?: () => void }) {
 
   const router = useRouter();
   const pathname = usePathname();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const admin = document.cookie.split(';').some((c) => c.trim().startsWith('admin_ui=1'));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (admin) setIsAdmin(true);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const attemptScroll = () => {
@@ -50,10 +57,12 @@ function Header({ onClick }: { onClick: () => void }) {
           <AnimatedMenuButton
             menuItems={[
               { name: "Menu", onclick: () => { router.push('/menu'); } },
+              { name: "Products", onclick: () => { router.push('/products'); } },
               { name: "Reviews", onclick: () => { scrollToSection('Reviews') } },
               { name: "Featuring", onclick: () => { scrollToSection('Featuring') } },
               { name: "FAQ's", onclick: () => { scrollToSection("FAQ's") } },
-              { name: "Location", onclick: () => { scrollToSection('Location') } }
+              { name: "Location", onclick: () => { scrollToSection('Location') } },
+              ...(isAdmin ? [{ name: "⚙ Products Management", onclick: () => { router.push('/admin/products'); } }] : []),
             ]}
           />
         </div>
