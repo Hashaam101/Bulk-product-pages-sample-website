@@ -1,0 +1,188 @@
+/* Custom pointer cursor for .cursor-custom-pointer */
+.cursor-custom-pointer {
+  cursor: url('/Cursor/Squad%20Busters%20Chicken%20Animated--pointer--SweezyCursors..cur'), pointer !important;
+}
+/* Force custom pointer cursor for all .cursor-pointer elements */
+.cursor-pointer {
+  cursor: url('/Cursor/Squad%20Busters%20Chicken%20Animated--pointer--SweezyCursors..cur'), pointer !important;
+}
+/* Force custom pointer cursor for Instagram section interactive elements */
+.InstagramGrid *:hover,
+.InstagramGrid *:active,
+.InstagramGrid *:focus,
+.InstagramGrid *[role="button"],
+.InstagramGrid a,
+.InstagramGrid button,
+.InstagramGrid input[type="button"],
+.InstagramGrid input[type="submit"] {
+  cursor: url('/Cursor/Squad%20Busters%20Chicken%20Animated--pointer--SweezyCursors..cur'), pointer !important;
+}
+@import "tailwindcss";
+
+@import "./../styles/_variables.css"; 
+@import "./../styles/_keyframe-animations.css";
+
+@font-face {
+  font-family: "CretoDispay";
+  src: url("@/../../../public/Fonts/CreatoDisplay-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CretoDispay Black";
+  src: url("@/../../../public/Fonts/CreatoDisplay-Black.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: "Not the far east";
+  src: url("@/../../../public/Fonts/Not\ the\ far\ east.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SouthernBarn";
+  src: url("@/../../../public/Fonts/Southern\ Barn.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@utility no-scrollbar {
+  @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}
+
+@theme {
+  --color-primary-dark: #B00C13;
+  --color-primary: #FF2B30;
+  --color-black: #0D0D0D;
+  --color-grey: #4D4D4D;
+  --color-alert-green-dark: #8FB378;
+  --color-alert-green: #CAE9B7;
+  --color-alert-green-light: #EDFFE1;
+
+  --text-h1: 68px;
+  --text-h2: 56px;
+  --text-h3: 48px;
+  --text-h4: 36px;
+  --text-h5: 22px;
+
+  --text-normal1: 18px;
+  --text-normal2: 18px;
+  --text-normal3: 16px;
+  --text-normal4: 14px;
+
+  --leading-lh24: 24px;
+
+  --font-normal: 400;
+  --font-bold: 700;
+  --font-extra-bold: 800;
+
+  --font-*:initial;
+  --default-font-family:"CretoDispay";
+  --font-creato-black:"CretoDispay Black";
+  --font-not-east:"Not the far east";
+  --font-southern-barn:"SouthernBarn";
+  --leading-normal: 1.2;
+}
+
+@layer base {
+  body {
+    line-height: 1.3;
+    font-weight: 500;
+    overflow-y: auto !important;
+    background: var(--tt-bg-color);
+    color: var(--white);
+    cursor: auto;
+  }
+  .text-h3, .text-h2 {
+    font-family: var(--font-southern-barn);
+  }
+  .text-h1, .text-h2, .text-h3, .text-h4 {  
+    color: var(--white);
+  }
+
+  .text-normal {
+  font-family: var(--default-font-family);
+  color: var(--tt-color-text-gray);
+  }
+
+  a, button, [role="button"], input[type="submit"], input[type="button"],
+  a:hover, button:hover, [role="button"]:hover, input[type="submit"]:hover, input[type="button"]:hover,
+  a:active, button:active, [role="button"]:active, input[type="submit"]:active, input[type="button"]:active,
+  a:focus, button:focus, [role="button"]:focus, input[type="submit"]:focus, input[type="button"]:focus,
+  a::after, a::before, button::after, button::before {
+    cursor: url('/Cursor/Squad%20Busters%20Chicken%20Animated--pointer--SweezyCursors..cur'), pointer !important;
+  }
+}
+
+/* Custom thin rounded scrollbar for desktop to match mobile look */
+.custom-scrollbar {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(255,255,255,0.45) transparent; /* Firefox thumb color, track transparent */
+}
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.45);
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,0.15);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.65);
+}
+
+/* Mobile-specific: show horizontal thumbnail scrollbar on the left and make it more visible */
+@media (max-width: 640px) {
+  /* left-side scrollbar helper - apply this only to horizontal thumbnail strips */
+  .custom-scrollbar-left {
+    direction: rtl;
+    scrollbar-color: rgba(255,255,255,0.45) rgba(255,255,255,0.12);
+  }
+  /* restore normal text/layout direction for child elements so content doesn't flip */
+  .custom-scrollbar-left > * {
+    direction: ltr;
+  }
+  .custom-scrollbar-left::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+    background: rgba(255,255,255,0.12);
+  }
+  .custom-scrollbar-left::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.12);
+  }
+  .custom-scrollbar-left::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.45);
+    border-radius: 999px;
+    border: 2px solid rgba(0,0,0,0.06);
+  }
+  /* vertical left scrollbar helper for overlays */
+  .custom-scrollbar-left-vertical {
+    direction: rtl;
+    scrollbar-color: rgba(255,255,255,0.45) rgba(255,255,255,0.12);
+  }
+  .custom-scrollbar-left-vertical > * {
+    direction: ltr;
+  }
+  .custom-scrollbar-left-vertical::-webkit-scrollbar {
+    width: 8px;
+    background: rgba(255,255,255,0.12);
+  }
+  .custom-scrollbar-left-vertical::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.12);
+  }
+  .custom-scrollbar-left-vertical::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.45);
+    border-radius: 999px;
+    border: 2px solid rgba(0,0,0,0.06);
+  }
+}
