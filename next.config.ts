@@ -8,7 +8,6 @@ const rawBase = process.env.NEXT_BASE_PATH || "";
 const normalizedBase = rawBase ? (rawBase.startsWith("/") ? rawBase : `/${rawBase}`) : undefined;
 
 const nextConfig: NextConfig = {
-  output: 'export',
   images: {
     domains: ['lh3.googleusercontent.com', 'grillshack.co.uk', 'grill-shack-website.vercel.app'],
     unoptimized: true,
