@@ -302,7 +302,21 @@ export default function ProductsManagementPage() {
                           </div>
                         )}
                         <div>
-                          <p className="font-medium text-white">{p.title}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="font-medium text-white">{p.title}</p>
+                            {p.locked && (
+                              <span
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium"
+                                style={{ backgroundColor: 'rgba(251,191,36,0.12)', color: '#fbbf24' }}
+                                title="Sample product — cannot be deleted"
+                              >
+                                <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20">
+                                  <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                                </svg>
+                                Sample
+                              </span>
+                            )}
+                          </div>
                           <p className="text-gray-500 text-xs mt-0.5 line-clamp-1">{p.description}</p>
                         </div>
                       </div>
@@ -345,18 +359,30 @@ export default function ProductsManagementPage() {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                           </svg>
                         </button>
-                        <button
-                          onClick={() => setDeleteConfirm(p.id)}
-                          className="p-2 rounded-lg transition-colors"
-                          style={{ color: '#fca5a5' }}
-                          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(176,12,19,0.15)')}
-                          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-                          title="Delete"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                        </button>
+                        {p.locked ? (
+                          <span
+                            className="p-2 rounded-lg cursor-not-allowed opacity-30"
+                            style={{ color: '#fca5a5' }}
+                            title="Sample product — cannot be deleted"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </span>
+                        ) : (
+                          <button
+                            onClick={() => setDeleteConfirm(p.id)}
+                            className="p-2 rounded-lg transition-colors"
+                            style={{ color: '#fca5a5' }}
+                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(176,12,19,0.15)')}
+                            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
+                            title="Delete"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
