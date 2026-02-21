@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sample-product-locked",
+    "slug": "classic-smash-burger",
+    "title": "Classic Smash Burger",
+    "description": "Our signature double smash burger with crispy edges, melted cheese, and house sauce — freshly prepared whilst you wait.",
+    "content": "<h2 style=\"font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;\">The Classic Smash Burger</h2><p style=\"margin-bottom:1rem;\">Crafted with 100% halal beef patties, smashed to perfection on a screaming hot griddle to create those iconic crispy, caramelised edges. Topped with American cheese, fresh lettuce, tomato, pickles, and our house special sauce — all served in a toasted brioche bun.</p><h3 style=\"font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;\">What makes it special?</h3><ul style=\"list-style:disc;padding-left:1.5rem;line-height:2;\"><li>Double smashed beef patties</li><li>100% halal certified beef</li><li>Toasted brioche bun</li><li>House special sauce</li><li>Freshly prepared to order</li></ul>",
+    "heroImage": "",
+    "images": [],
+    "seoTitle": "Classic Smash Burger | Grill Shack West Drayton",
+    "seoDescription": "Our signature double smash burger with crispy edges, melted cheese, and house sauce. 100% halal certified, freshly prepared whilst you wait at Grill Shack West Drayton.",
+    "published": true,
+    "locked": true,
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  }
+]
