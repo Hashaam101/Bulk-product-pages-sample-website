@@ -1,9 +1,8 @@
 import { readProducts } from '@/lib/products';
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ProductCard from '@/components/ProductCard';
 
 export const metadata: Metadata = {
   title: 'Products | Grill Shack West Drayton',
@@ -26,40 +25,7 @@ export default function ProductsPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {products.map((product) => (
-                <Link
-                  key={product.id}
-                  href={`/products/${product.slug}`}
-                  className="group rounded-2xl overflow-hidden border transition-all hover:-translate-y-1"
-                  style={{ backgroundColor: '#1a1a1a', borderColor: 'rgba(255,255,255,0.08)' }}
-                >
-                  {product.heroImage && (
-                    <div className="relative w-full h-52 overflow-hidden">
-                      <Image
-                        src={product.heroImage}
-                        alt={product.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  )}
-                  <div className="p-5">
-                    <h2 className="font-bold text-white text-lg mb-2 group-hover:text-red-400 transition-colors">
-                      {product.title}
-                    </h2>
-                    {product.description && (
-                      <p className="text-gray-400 text-sm line-clamp-2">{product.description}</p>
-                    )}
-                    <span
-                      className="inline-flex items-center gap-1 mt-4 text-sm font-medium"
-                      style={{ color: '#FF2B30' }}
-                    >
-                      View details
-                      <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           )}
