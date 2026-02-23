@@ -19,6 +19,30 @@ type FeaturedDishSectionProps = {
   transitionInterval?: number;
 };
 
+const BurgerLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <span className="relative inline-block">
+    <Link href={href} className="font-bold hover:text-primary transition-colors cursor-pointer">
+      {children}
+    </Link>
+    <Link
+      href={href}
+      className="absolute"
+      style={{
+        fontFamily: 'var(--font-caveat)',
+        fontSize: '16px',
+        color: '#9ca3af',
+        top: '-17px',
+        right: '-4px',
+        transform: 'rotate(-7deg)',
+        opacity: 0.85,
+        whiteSpace: 'nowrap',
+      }}
+    >
+      click me
+    </Link>
+  </span>
+);
+
 const FeaturedDishSection: React.FC<FeaturedDishSectionProps> = ({
   imageSrc,
   alt,
@@ -141,22 +165,22 @@ function Featuring() {
             <br />
             <br />
             <br />
-            <Link href="/products/fully-loaded" className="font-bold hover:text-primary transition-colors cursor-pointer">Fully Loaded Smash - £9.99</Link>
+            <BurgerLink href="/products/fully-loaded">Fully Loaded Smash - £9.99</BurgerLink>
             <br />
             Double beef patty, cheese, lettuce, pickles, caramelized onions, turkey rashers, onion rings, finished with mayo & classic burger sauce.
             <br />
             <br />
-            <Link href="/products/bbq-feast" className="font-bold hover:text-primary transition-colors cursor-pointer">BBQ Feast Burger - £7.49</Link>
+            <BurgerLink href="/products/bbq-feast">BBQ Feast Burger - £7.49</BurgerLink>
             <br />
             Double beef patty, cheese, lettuce, caramelized onions, pickles, finished with mayo & BBQ sauce.
             <br />
             <br />
-            <Link href="/products/haloumi-delight" className="font-bold hover:text-primary transition-colors cursor-pointer">Halloumi Fun - £7.49</Link>
+            <BurgerLink href="/products/haloumi-delight">Halloumi Fun - £7.49</BurgerLink>
             <br />
             Double beef patty, cheese, lettuce, onions, halloumi slices, pickles, finished with mayo & classic burger sauce.
             <br />
             <br />
-            <Link href="/products/classic-smash-burger" className="font-bold hover:text-primary transition-colors cursor-pointer">Classic Cheese Burger - £7.49</Link>
+            <BurgerLink href="/products/classic-smash-burger">Classic Cheese Burger - £7.49</BurgerLink>
             <br />
             Double beef patty with cheese, lettuce, pickles, caramelized onions finished with mayo & classic burger sauce.
           </>
