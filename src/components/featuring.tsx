@@ -2,6 +2,7 @@
 
 import React, { ReactNode, useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import MediaPreloader from './MediaPreloader';
 
 
@@ -140,22 +141,22 @@ function Featuring() {
             <br />
             <br />
             <br />
-            <span className="font-bold">Fully Loaded Smash - £9.99</span>
+            <Link href="/products/fully-loaded" className="font-bold hover:text-primary transition-colors cursor-pointer">Fully Loaded Smash - £9.99</Link>
             <br />
             Double beef patty, cheese, lettuce, pickles, caramelized onions, turkey rashers, onion rings, finished with mayo & classic burger sauce.
             <br />
             <br />
-            <span className="font-bold">BBQ Feast Burger - £7.49</span>
+            <Link href="/products/bbq-feast" className="font-bold hover:text-primary transition-colors cursor-pointer">BBQ Feast Burger - £7.49</Link>
             <br />
             Double beef patty, cheese, lettuce, caramelized onions, pickles, finished with mayo & BBQ sauce.
             <br />
             <br />
-            <span className="font-bold">Halloumi Fun - £7.49</span>
+            <Link href="/products/haloumi-delight" className="font-bold hover:text-primary transition-colors cursor-pointer">Halloumi Fun - £7.49</Link>
             <br />
             Double beef patty, cheese, lettuce, onions, halloumi slices, pickles, finished with mayo & classic burger sauce.
             <br />
             <br />
-            <span className="font-bold">Classic Cheese Burger - £7.49</span>
+            <Link href="/products/classic-smash-burger" className="font-bold hover:text-primary transition-colors cursor-pointer">Classic Cheese Burger - £7.49</Link>
             <br />
             Double beef patty with cheese, lettuce, pickles, caramelized onions finished with mayo & classic burger sauce.
           </>
@@ -222,7 +223,7 @@ function Featuring() {
             Grilled chicken strips with lettuce, mayo & sweet chili sauce.
             <br />
             <br />
-            <span className="font-bold">Shack Grilled Burger - £4.99</span>
+            <Link href="/products/grill-burger" className="font-bold hover:text-primary transition-colors cursor-pointer">Shack Grilled Burger - £4.99</Link>
             <br />
             Grilled fillet breast served with lettuce, mayo, cheese & hash brown.
             <br />
